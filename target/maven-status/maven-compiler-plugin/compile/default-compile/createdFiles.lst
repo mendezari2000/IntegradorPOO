@@ -1,5 +1,6 @@
 iu\AltaCarreraPanel$4.class
 iu\AltaAlumnoPanel$3.class
+iu\MenuPrincipal$6.class
 iu\InscripcionACarreraPanel$1.class
 iu\InscripcionAMateriaPanel.class
 iu\AltaAlumnoPanel$1.class
@@ -30,5 +31,6 @@ planes\TipoD.class
 modelos\Carrera.class
 iu\VerificacionPanel.class
 iu\AltaAlumnoPanel$2.class
+iu\CargaResultadosPanel.class
 iu\InscripcionACarreraPanel$2.class
 iu\MenuPrincipal$3.class

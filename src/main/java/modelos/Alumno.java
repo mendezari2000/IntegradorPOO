@@ -72,7 +72,29 @@ public class Alumno
         for (Materia opt : p.getOptativas()) if (getMateriasAprobadas().contains(opt)) optAprob++;
         return optAprob >= p.getCantidad();
 }
+    public void aprobarCursada(Materia m){
+        if (m == null) return;
+        regularizar(m);
+    }
+    
+    public void aprobarFinal (Materia m){
+        if (m == null) return;
+        aprobar(m);
+    }
+    
+    public void promocionar (Materia m){
+        if (m == null) return;
+        aprobar(m);
+    }
+    
+    public boolean tieneCursadaAprobada(Materia m){
+        return materiasRegularizadas.contains(m) || materiasAprobadas.contains(m);
+    }
 
+    public boolean tieneMateriaAprobada(Materia m){
+        return materiasAprobadas.contains(m);
+    }
+    
     public void setCarrera (Carrera carrera){
         this.carrera = carrera;
     }

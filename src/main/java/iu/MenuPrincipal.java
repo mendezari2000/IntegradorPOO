@@ -17,6 +17,7 @@ import modelos.Carrera;
 import modelos.Materia;
 import modelos.PlanDeEstudio;
 
+
 public class MenuPrincipal extends javax.swing.JFrame {
     private final List<Alumno> alumnos;
     private final List<Materia> materias;
@@ -33,6 +34,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private InscripcionAMateriaPanel inscMateriaPanel;
     
     private VerificacionPanel verPanel;
+    
+    private CargaResultadosPanel cargaResultadosPanel;
 
     /**
      * Creates new form NewJFrame
@@ -75,6 +78,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
         contentPanel.add(verPanel, "VER_ALUMNO");
         verPanel.refrescarAlumnos();
         
+        cargaResultadosPanel = new CargaResultadosPanel(alumnos,materias);
+        contentPanel.add(cargaResultadosPanel, "CARGA_RESULTADOS");
+        
     }
 
     /**
@@ -93,6 +99,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         MenuVerificacionButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         contentPanel = new javax.swing.JPanel();
+        CargaResultadosButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -135,6 +142,13 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
         contentPanel.setLayout(new java.awt.CardLayout());
 
+        CargaResultadosButton1.setText("Cargar resultados");
+        CargaResultadosButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CargaResultadosButton1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -142,18 +156,23 @@ public class MenuPrincipal extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(70, 70, 70)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(MenuAltaAlumnoButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(MenuInscripcionMateriaButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(MenuAltaCarreras, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(MenuInscripcionCarreraButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(MenuVerificacionButton, javax.swing.GroupLayout.DEFAULT_SIZE, 265, Short.MAX_VALUE))
-                        .addGap(23, 23, 23))
-                    .addGroup(layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(29, 29, 29)))
+                        .addGap(29, 29, 29))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(70, 70, 70)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(CargaResultadosButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(18, 18, 18))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(MenuAltaAlumnoButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(MenuInscripcionMateriaButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(MenuAltaCarreras, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(MenuInscripcionCarreraButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(MenuVerificacionButton, javax.swing.GroupLayout.DEFAULT_SIZE, 265, Short.MAX_VALUE))
+                                .addGap(23, 23, 23)))))
                 .addComponent(contentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 512, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -174,7 +193,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(MenuInscripcionMateriaButton, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(MenuVerificacionButton, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(MenuVerificacionButton, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(CargaResultadosButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
 
@@ -209,10 +230,17 @@ public class MenuPrincipal extends javax.swing.JFrame {
         cards.show(contentPanel, "VER_ALUMNO");
     }//GEN-LAST:event_MenuVerificacionButtonActionPerformed
 
+    private void CargaResultadosButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CargaResultadosButton1ActionPerformed
+        // TODO add your handling code here:
+        cargaResultadosPanel.refrescar();
+        cards.show(contentPanel, "CARGA_RESULTADOS");
+    }//GEN-LAST:event_CargaResultadosButton1ActionPerformed
+
      
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CargaResultadosButton1;
     private javax.swing.JButton MenuAltaAlumnoButton;
     private javax.swing.JButton MenuAltaCarreras;
     private javax.swing.JButton MenuInscripcionCarreraButton;
